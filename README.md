@@ -1,47 +1,50 @@
-KAVO — Local Preview
+# Kavo Technologies website
 
-How to run locally:
+Static multi-page site (no framework) with two serverless functions, deployed on Vercel.
 
-1. Install dependencies:
+## Run locally
 
 ```powershell
 npm install
 ```
 
-2. Create a local env file:
-
 ```powershell
-Copy-Item .env.example .env
+npm run dev
 ```
 
-3. Start a static server (local port 5000):
+Then open http://localhost:5000.
 
-```powershell
-npm start
-```
+The preview server is safe by default: unless `RESEND_API_KEY` and `RECAPTCHA_SECRET_KEY` are set in `.env`,
+the contact form is simulated (validated, logged, **not emailed**). Reviews are written to a temporary file,
+never to the repository.
 
-Then open http://localhost:5000 in your browser.
+## Editing content
 
-Contact form email setup:
+The `*.html` files in the root are **generated**. Edit the source, then rebuild with `npm run build` and commit both.
 
-- Set `RESEND_API_KEY` in `.env`.
-- Optionally override `CONTACT_FROM_EMAIL`, `CONTACT_ADMIN_EMAIL`, and `PUBLIC_SITE_URL`.
-- The frontend submits to `/api/contact`.
-- On Vercel, this is handled by `api/contact.js`.
-- On Netlify, `netlify.toml` rewrites `/api/contact` to the Netlify function.
+| What | Where |
+| --- | --- |
+| Contact details, stats, FAQs, process | `src/content/site.js` |
+| Services (one page each) | `src/content/services.js` |
+| Case studies | `src/content/projects.json`, `src/content/case/*.html`, `src/content/projects-grid.html` |
+| Client logos / phone status colours | `public/img/*.webp` + `clients` in `src/content/site.js`, `src/content/screens.json` |
+| Screenshots | `public/projects/<slug>/` (mobile 660px wide from a 440x894 viewport, desktop 1280px) |
+| Header, footer, metadata | `src/lib/layout.js` |
+| Pages | `src/pages/*.js` |
+| Styles / behaviour | `css/site.css`, `js/site.js` (`js/case.js`, `js/reviews.js` for projects and reviews) |
 
-Files of interest:
-- `index.html` — main page
-- `css/styles.css` — styles
-- `js/main.js` — interactions
-- `api/contact.js` — Vercel contact endpoint
-- `netlify/functions/contact.js` — Netlify contact endpoint
-- `server/contact-email.js` — shared Resend email logic
+After changing CSS or JS, bump `VERSION` in `src/lib/layout.js` to refresh browser caches.
 
-Client reviews (no database):
+## Environment variables (Vercel)
 
-- Clients open a plain link, `/review.html?t=<code>`. Each code works once; the repo only stores the code's SHA-256 hash in `data/review-invites.json`.
-- Reviews are saved to `data/reviews.json` via the GitHub API, Vercel redeploys, and they show on the home and projects pages.
-- Only one Vercel env var is needed: `GITHUB_TOKEN` (fine-grained token, Contents: read & write, limited to this repo). Optional: `GITHUB_REPO` (default `kavotech/kavo`), `GITHUB_BRANCH` (default `master`).
-- New links: generate a code with `newCode()`/`inviteFor()` from `server/reviews-core.js` and add the invite to `data/review-invites.json`.
-- Remove a review: delete its entry in `data/reviews.json` and commit.
+- `RESEND_API_KEY`, `RECAPTCHA_SECRET_KEY` for the contact form (`/api/contact`).
+- Optional: `CONTACT_FROM_EMAIL`, `CONTACT_ADMIN_EMAIL`, `PUBLIC_SITE_URL`.
+- `GITHUB_TOKEN` (Contents: read & write on this repo) for reviews. Optional `GITHUB_REPO`, `GITHUB_BRANCH`.
+
+Netlify remains supported for the contact form via `netlify.toml`.
+
+## Client reviews (no database)
+
+- Clients open `/review?t=<code>` (old `/review.html?t=` links redirect). Each code works once; only its SHA-256 hash is stored in `data/review-invites.json`.
+- Reviews are committed to `data/reviews.json` on `master`, so pull before merging other work.
+- New links: `newCode()` / `inviteFor()` in `server/reviews-core.js`.

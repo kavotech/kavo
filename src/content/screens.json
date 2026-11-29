@@ -1,0 +1,110 @@
+{
+  "afrilia": {
+    "bg": "#ffffff",
+    "fg": "#000000"
+  },
+  "alasan-agriventures": {
+    "bg": "#2e423b",
+    "fg": "#ffffff"
+  },
+  "alasan-ceesay": {
+    "bg": "#0d1718",
+    "fg": "#ffffff"
+  },
+  "am-tints": {
+    "bg": "#ffd600",
+    "fg": "#000000"
+  },
+  "apex-auto-care": {
+    "bg": "#2b2c2e",
+    "fg": "#ffffff"
+  },
+  "axis": {
+    "bg": "#ffffff",
+    "fg": "#000000"
+  },
+  "breezyee-go": {
+    "bg": "#e6ecfe",
+    "fg": "#000000"
+  },
+  "breezyee-moves": {
+    "bg": "#fcfcfc",
+    "fg": "#000000"
+  },
+  "breezyee-vans": {
+    "bg": "#ffffff",
+    "fg": "#000000"
+  },
+  "cf-hub": {
+    "bg": "#1f1f1f",
+    "fg": "#ffffff"
+  },
+  "eihamba": {
+    "bg": "#fafbfb",
+    "fg": "#000000"
+  },
+  "gaec": {
+    "bg": "#ffffff",
+    "fg": "#000000"
+  },
+  "groundwrks": {
+    "bg": "#0d0d0d",
+    "fg": "#ffffff"
+  },
+  "hausworks": {
+    "bg": "#1e1e1e",
+    "fg": "#ffffff"
+  },
+  "krb": {
+    "bg": "#ffffff",
+    "fg": "#000000"
+  },
+  "monacura": {
+    "bg": "#10243d",
+    "fg": "#ffffff"
+  },
+  "moonstone": {
+    "bg": "#fefefe",
+    "fg": "#000000"
+  },
+  "oldham-valeting": {
+    "bg": "#07080d",
+    "fg": "#ffffff"
+  },
+  "pearl": {
+    "bg": "#ffffff",
+    "fg": "#000000"
+  },
+  "plateverse": {
+    "bg": "#0b0c0e",
+    "fg": "#ffffff"
+  },
+  "prestige-touches": {
+    "bg": "#ffffff",
+    "fg": "#000000"
+  },
+  "punjab-exotic-foods": {
+    "bg": "#ffffff",
+    "fg": "#000000"
+  },
+  "pushing-pressure": {
+    "bg": "#ffffff",
+    "fg": "#000000"
+  },
+  "rm-mangoes": {
+    "bg": "#ffffff",
+    "fg": "#000000"
+  },
+  "the-car-plug": {
+    "bg": "#000000",
+    "fg": "#ffffff"
+  },
+  "triport": {
+    "bg": "#06371a",
+    "fg": "#ffffff"
+  },
+  "voltex": {
+    "bg": "#050505",
+    "fg": "#ffffff"
+  }
+}

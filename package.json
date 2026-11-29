@@ -1,16 +1,17 @@
 {
   "name": "kavo",
   "version": "1.0.0",
-  "description": "Pixel-perfect clone of Kavo Tech reference site",
-  "main": "index.html",
+  "description": "Kavo Technologies website",
   "scripts": {
-    "start": "serve . -l 5000",
-    "dev": "serve . -l 5000"
+    "build": "node src/build.js",
+    "start": "node scripts/dev-server.js",
+    "dev": "node src/build.js && node scripts/dev-server.js"
   },
   "author": "",
   "license": "MIT",
   "dependencies": {
     "dotenv": "^16.6.1",
+    "playwright": "^1.65.1",
     "resend": "^4.8.0"
   },
   "devDependencies": {

@@ -1,0 +1,10 @@
+# Not part of the production website
+nogood-website/
+engage-clean/
+engage-playwright/
+promo-video/
+src/
+scripts/
+.claude/
+.env
+.env.*
