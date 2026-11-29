@@ -89,8 +89,6 @@ module.exports = function contact() {
         title: 'Get a Quote - Contact Kavo Tech | UK Digital Agency',
         description: 'Contact Kavo Tech for a free quote on websites, mobile apps, business software, e-commerce, Google and Meta Ads, SEO, automation and hosting.',
         body,
-        scripts: [`https://www.google.com/recaptcha/api.js?render=${site.recaptchaKey}`],
-        head: `<meta name="kavo-recaptcha" content="${site.recaptchaKey}">`,
         schema: [{ '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Contact Kavo Tech', url: `${site.origin}/contact` }]
     });
 };

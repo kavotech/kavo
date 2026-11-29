@@ -4,7 +4,7 @@ const services = require('../content/services');
 const projects = require('../content/projects.json');
 const screens = require('../content/screens.json');
 
-const VERSION = '20261129-9';
+const VERSION = '20261129-10';
 
 const esc = (s) => String(s).replace(/&(?!#?\w+;)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const serviceUrl = (s) => `/service-${s.slug}`;
@@ -79,10 +79,11 @@ const faqBlock = (items, title = 'You have the questions, here are the answers')
 </section>`;
 
 const logoStrip = (label = 'We build websites for companies across the United Kingdom') => {
-    const items = (hidden) => site.clients.map((c) => `<li class="logo-item"${hidden ? ' aria-hidden="true"' : ''}><img src="/public/img/${c.file}.webp?v=${VERSION}" alt="${hidden ? '' : c.name + ' logo'}" loading="lazy" decoding="async"></li>`).join('');
+    const track = (list, hidden) => `<ul class="marquee-track"${hidden ? ' aria-hidden="true"' : ''}>${list.map((c) => `<li class="logo-item"><img src="/public/img/${c.file}.webp?v=${VERSION}" alt="${hidden ? '' : c.name + ' logo'}" decoding="async"></li>`).join('')}</ul>`;
+    const rows = [site.clients.filter((_, i) => i % 2 === 0), site.clients.filter((_, i) => i % 2 === 1)];
     return `<section class="logos" id="clients">
   <p class="logos-label">${label}</p>
-  <div class="marquee" data-marquee><ul class="marquee-track">${items(false)}${items(true)}</ul><ul class="marquee-track" aria-hidden="true">${items(true)}${items(true)}</ul></div>
+  ${rows.map((list, i) => `<div class="marquee${i ? ' marquee-reverse' : ''}" data-marquee>${track(list, false)}${track(list, true)}</div>`).join('\n  ')}
 </section>`;
 };
 
@@ -213,6 +214,7 @@ function page({ key = '', path, title, description, body, scripts = [], schema =
 <meta name="description" content="${esc(description)}">
 <meta name="robots" content="${noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'}">
 <meta name="theme-color" content="#141416">
+<meta name="kavo-recaptcha" content="${site.recaptchaKey}">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${url}">

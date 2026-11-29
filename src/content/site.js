@@ -28,7 +28,21 @@ module.exports = {
         { file: 'logo3', name: 'Axis Intl.' },
         { file: 'logo4', name: 'Breezyee Moves' },
         { file: 'logo5', name: 'CF Hub' },
-        { file: 'logo6', name: 'Triport Agro International' }
+        { file: 'logo6', name: 'Triport Agro International' },
+        { file: 'client-the-car-plug', name: 'The Car Plug UK' },
+        { file: 'client-apex-auto-care', name: 'Apex Auto Care' },
+        { file: 'client-oldham-valeting', name: 'Oldham Mobile Valeting' },
+        { file: 'client-hausworks', name: 'Hausworks' },
+        { file: 'client-voltex', name: 'VOLTex Construction' },
+        { file: 'client-pushing-pressure', name: 'Pushing Pressure LTD' },
+        { file: 'client-breezyee-vans', name: 'Breezyee Vans' },
+        { file: 'client-breezyee-go', name: 'Breezyee Go' },
+        { file: 'client-punjab-exotic-foods', name: 'Punjab Exotic Foods' },
+        { file: 'client-rm-mangoes', name: 'RM Mangoes' },
+        { file: 'client-eihamba', name: 'Eihamba Coffee' },
+        { file: 'client-afrilia', name: 'Afrilia Agro Uganda' },
+        { file: 'client-moonstone', name: 'Moonstone Advocates' },
+        { file: 'client-pearl', name: 'Pearl Land Safaris' }
     ],
     // Figures carried over from the previous site at the owner's request.
     headlineStats: [

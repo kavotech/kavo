@@ -104,13 +104,9 @@
     }
     function chrome() {
         var header = $('[data-header]'), bar = $('.progress i'), top = $('.to-top'), word = $('[data-footer-word]');
-        var last = window.scrollY;
         scrollJobs.push(function (y, vh) {
+            // The header floats over the page and stays put while scrolling.
             header.classList.toggle('is-scrolled', y > 24);
-            var busy = header.classList.contains('has-open') || doc.classList.contains('menu-open') || header.contains(document.activeElement);
-            if (y > last + 6 && y > 420 && !busy) header.classList.add('is-hidden');
-            else if (y < last - 6 || y < 420) header.classList.remove('is-hidden');
-            last = y;
             var max = doc.scrollHeight - vh;
             bar.style.transform = 'scaleX(' + (max > 0 ? clamp(y / max, 0, 1) : 0) + ')';
             top.classList.toggle('is-on', y > vh);
@@ -119,7 +115,6 @@
                 if (r.top < vh && r.bottom > 0) word.style.setProperty('--fx', ((1 - clamp((vh - r.top) / (vh * 0.7), 0, 1)) * -9).toFixed(2) + 'vw');
             }
         });
-        header.addEventListener('focusin', function () { header.classList.remove('is-hidden'); });
         top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
         $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
     }
@@ -168,13 +163,15 @@
         var burger = $('.burger'), menu = $('#mobileMenu'), header = $('[data-header]');
         var outside = [$('#main'), $('.footer')];
         var timer = 0;
+        $$('a', menu).forEach(function (a) {
+            if (a.getAttribute('href') === location.pathname) a.setAttribute('aria-current', 'page');
+        });
         function set(open) {
             clearTimeout(timer);
             burger.setAttribute('aria-expanded', String(open));
             burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
             doc.classList.toggle('menu-open', open);
             header.classList.toggle('has-open', open);
-            header.classList.remove('is-hidden');
             document.body.style.overflow = open ? 'hidden' : '';
             outside.forEach(function (el) { if (el) el.inert = open; });
             if (open) { menu.hidden = false; void menu.offsetWidth; menu.classList.add('is-open'); }
@@ -659,6 +656,21 @@
         if (store.get(KEY) !== 'accepted') timer = setTimeout(open, 2400);
     }
 
+    /* ---------- reCAPTCHA badge on every page ---------- */
+    function captcha() {
+        var meta = $('meta[name="kavo-recaptcha"]');
+        if (!meta || !meta.content) return;
+        function add() {
+            var s = document.createElement('script');
+            s.src = 'https://www.google.com/recaptcha/api.js?render=' + meta.content;
+            s.async = true;
+            document.head.appendChild(s);
+        }
+        // The quote form needs it straight away; elsewhere it waits until the page has loaded.
+        if ($('.quote-form') || document.readyState === 'complete') add();
+        else window.addEventListener('load', function () { setTimeout(add, 300); });
+    }
+
     /* ---------- quote form ---------- */
     function quoteForm() {
         var form = $('.quote-form');
@@ -778,6 +790,7 @@
     safe(whatsapp);
     safe(cookies);
     safe(quoteForm);
+    safe(captcha);
     safe(pointerFx);
     // Entrance animations start as the loader lifts.
     loader(function () { safe(reveal); safe(counters); safe(hero); });
