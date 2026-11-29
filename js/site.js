@@ -134,16 +134,24 @@
         }
         function closeAll(except) { items.forEach(function (i) { if (i !== except) set(i, false); }); }
         items.forEach(function (item) {
-            var timer = 0, toggle = $('.drop-toggle', item);
+            var timer = 0, intent = 0, hovered = false, toggle = $('.drop-toggle', item);
             item.addEventListener('pointerenter', function (e) {
                 if (e.pointerType !== 'mouse') return;
-                clearTimeout(timer); closeAll(item); set(item, true);
+                clearTimeout(timer); clearTimeout(intent);
+                // When another panel is open, wait a moment so a diagonal move does not switch menus.
+                var other = items.some(function (i) { return i !== item && i.classList.contains('is-open'); });
+                intent = setTimeout(function () { closeAll(item); set(item, true); hovered = true; }, other ? 140 : 0);
             });
             item.addEventListener('pointerleave', function (e) {
                 if (e.pointerType !== 'mouse') return;
-                timer = setTimeout(function () { set(item, false); }, 180);
+                clearTimeout(intent); hovered = false;
+                timer = setTimeout(function () { set(item, false); }, 260);
             });
-            toggle.addEventListener('click', function () { var open = !item.classList.contains('is-open'); closeAll(item); set(item, open); });
+            toggle.addEventListener('click', function () {
+                // A mouse click on the arrow must not close the panel that hovering has just opened.
+                var open = hovered || !item.classList.contains('is-open');
+                hovered = false; clearTimeout(intent); closeAll(item); set(item, open);
+            });
             item.addEventListener('focusout', function (e) { if (!item.contains(e.relatedTarget)) set(item, false); });
             item.addEventListener('click', function (e) { if (e.target.closest('.drop a')) set(item, false); });
         });
@@ -176,7 +184,8 @@
         menu.addEventListener('click', function (e) {
             var t = e.target.closest('.m-toggle');
             if (t) t.setAttribute('aria-expanded', String(t.getAttribute('aria-expanded') !== 'true'));
-            if (e.target.closest('a')) set(false);
+            // Close after choosing a link, or when tapping the dimmed half beside the panel.
+            if (e.target === menu || e.target.closest('a')) set(false);
         });
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape' && !menu.hidden) { set(false); burger.focus(); }
@@ -428,7 +437,7 @@
             whenVisible(el, function (t) {
                 ease();
                 var s = t / 1000;
-                spin.style.setProperty('--ty', (Math.sin(s * 0.62) * 30 + pointer.x * 34).toFixed(2) + 'deg');
+                spin.style.setProperty('--ty', (Math.sin(s * 0.62) * 22 + pointer.x * 26).toFixed(2) + 'deg');
                 spin.style.setProperty('--tx', (6 + Math.cos(s * 0.47) * 6 - pointer.y * 22 + Math.min(window.scrollY, 600) * 0.025).toFixed(2) + 'deg');
             });
         });

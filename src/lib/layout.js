@@ -4,7 +4,7 @@ const services = require('../content/services');
 const projects = require('../content/projects.json');
 const screens = require('../content/screens.json');
 
-const VERSION = '20261129-8';
+const VERSION = '20261129-9';
 
 const esc = (s) => String(s).replace(/&(?!#?\w+;)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const serviceUrl = (s) => `/service-${s.slug}`;
@@ -44,19 +44,13 @@ const PATHS = {
 };
 const icon = (name, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PATHS[name] || ''}</svg>`;
 
-/* ---------- Kavo mark (traced from public/kavologo.png) ---------- */
-const MARK_PATH = 'M68 58H382V355L680 60L906 282L605 584H908V898H585C495 898 420 840 385 760V898H70V584H210C130 555 68 480 68 385Z';
-const mark = (cls = 'mark') => `<svg class="${cls}" viewBox="68 58 840 842" aria-hidden="true"><path class="mark-base" d="${MARK_PATH}"/><path class="mark-accent" d="M68 58H382V355L680 60L906 282L605 584H210C130 555 68 480 68 385Z"/></svg>`;
-const logo = () => `<a class="logo" href="/" aria-label="${site.name} home">${mark()}<span class="logo-word"><b>KAVO</b> TECH</span></a>`;
-let gradients = 0;
-const mark3d = (depth = 22) => {
-    const grad = `chrome-${++gradients}`;
+/* ---------- Kavo logo (both brand colours; CSS shows the active one) ---------- */
+const logoImages = (cls) => ['blue', 'red'].map((c) => `<img class="${cls} logo-${c}" src="/public/img/kavo-${c}.png?v=${VERSION}" alt="" width="204" height="104" decoding="async">`).join('');
+const logo = () => `<a class="logo" href="/" aria-label="${site.name} home">${logoImages('logo-img')}</a>`;
+const mark3d = (depth = 12) => {
     let layers = '';
-    for (let i = 0; i < depth; i++) {
-        const face = i === depth - 1 ? ' is-face' : i === 0 ? ' is-back' : '';
-        layers += `<svg class="m3-layer${face}" style="--z:${i}" viewBox="68 58 840 842"><path d="${MARK_PATH}"${face === ' is-face' ? ` fill="url(#${grad})"` : ''}/></svg>`;
-    }
-    return `<div class="m3" data-mark3d aria-hidden="true" style="--depth:${depth}"><svg width="0" height="0" style="position:absolute"><defs><linearGradient id="${grad}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".28" stop-color="#b9bcc6"/><stop offset=".46" stop-color="#f7f8fa"/><stop offset=".62" stop-color="#7d808c"/><stop offset=".82" stop-color="#e4e6ec"/><stop offset="1" stop-color="#9a9da8"/></linearGradient></defs></svg><div class="m3-spin">${layers}</div></div>`;
+    for (let i = 0; i < depth; i++) layers += `<i class="m3-layer${i === depth - 1 ? ' is-face' : ''}" style="--z:${i}"></i>`;
+    return `<div class="m3" data-mark3d aria-hidden="true" style="--depth:${depth}"><div class="m3-spin">${layers}</div></div>`;
 };
 
 /* ---------- iPhone 18 Pro Max frame ---------- */
@@ -165,7 +159,7 @@ function footer() {
     return `<footer class="footer">
   <div class="footer-stage" aria-hidden="true">
     <canvas class="grid-canvas" data-grid="floor"></canvas>
-    ${mark3d(16)}
+    ${mark3d(10)}
   </div>
   <div class="wrap">
     <div class="footer-top">
@@ -244,7 +238,7 @@ ${ld}
 </head>
 <body class="${bodyClass}" data-page="${key}">
 <a class="skip" href="#main">Skip to content</a>
-<div class="loader" aria-hidden="true">${mark('mark loader-mark')}<span class="loader-bar"><i></i></span><span class="loader-count">0</span></div>
+<div class="loader" aria-hidden="true">${logoImages('loader-mark')}<span class="loader-bar"><i></i></span><span class="loader-count">0</span></div>
 <div class="curtain" aria-hidden="true"></div>
 ${header(key)}
 <main id="main">
@@ -258,4 +252,4 @@ ${scripts.map((s) => `<script src="${s}${s.startsWith('/') ? '?v=' + VERSION : '
 `;
 }
 
-module.exports = { phone, phoneStatus, statusStyle, VERSION, esc, icon, mark, mark3d, button, eyebrow, heading, faqBlock, logoStrip, reviewsBlock, ctaBlock, page, serviceUrl, projectBySlug, titleCase };
+module.exports = { phone, phoneStatus, statusStyle, VERSION, esc, icon, mark3d, button, eyebrow, heading, faqBlock, logoStrip, reviewsBlock, ctaBlock, page, serviceUrl, projectBySlug, titleCase };

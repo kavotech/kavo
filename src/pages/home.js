@@ -56,7 +56,7 @@ module.exports = function home() {
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="hero-floats">${floats.map((slug, i) => { const p = L.projectBySlug(slug); return `<a href="/project-${slug}" class="float float-${i + 1}" data-depth="${[1.2, 0.7, 1, 1.4][i]}">${L.phone(p.folder, `${L.titleCase(p.name)} website on mobile`, { eager: true })}<span>${L.titleCase(p.name)}</span></a>`; }).join('')}</div>
   <div class="wrap hero-inner">
-    ${L.mark3d(24)}
+    ${L.mark3d(12)}
     <p class="hero-eyebrow">Craft digital excellence</p>
     <h1 class="hero-title" data-split="hero">Websites, apps and marketing for companies across the United Kingdom</h1>
     <p class="hero-typed"><span>We build</span> <strong data-typed data-words="websites|mobile apps|online stores|business software|dashboards|ad campaigns" aria-hidden="true">websites</strong><i aria-hidden="true"></i><span class="sr-only">websites, mobile apps, online stores, business software, dashboards and ad campaigns</span></p>
